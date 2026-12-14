@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="磷硒互作与作物养分高效种质评价研究中枢，整合可追溯证据、研究流程、提示词生成与效率计算。">
+  <meta name="color-scheme" content="light dark">
+  <title>磷硒互作研究中枢</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="返回总览">
+      <span class="brand-mark" aria-hidden="true">
+        <span>P</span><span>Se</span>
+      </span>
+      <span class="brand-copy">
+        <strong>磷硒研究中枢</strong>
+        <small>Evidence-led research workspace</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span aria-hidden="true">☰</span>
+      <span class="sr-only">打开导航</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="主导航">
+      <a href="#workflow">工作流</a>
+      <a href="#prompt-lab">提示词工坊</a>
+      <a href="#evidence-map">证据地图</a>
+      <a href="#metric-lab">效率计算</a>
+      <a href="#toolkit">执行工具</a>
+      <a href="#mcp">MCP</a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span class="theme-label">主题</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> P × Se × GENOTYPE</p>
+        <h1><span>让每一个磷硒结论，</span><br><em>都有证据与数据边界。</em></h1>
+        <p class="hero-lead">
+          面向“磷硒互作与作物养分高效种质评价研究进展”的本地研究工作台。
+          从问题矩阵、检索与证据提取，到种质效率计算、结论审慎表达，形成一条可追踪的研究链。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#prompt-lab">生成研究提示词</a>
+          <a class="button button-secondary" href="#workflow">查看完整流程</a>
+        </div>
+        <div class="skill-invocation">
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <code id="skill-command">$p-se-crop-germplasm-review</code>
+          <button class="inline-copy" type="button" data-copy-target="skill-command">复制</button>
+        </div>
+      </div>
+
+      <aside class="hero-board" aria-label="研究逻辑概览">
+        <div class="board-head">
+          <span>研究判断链</span>
+          <span class="status-light">条件分层</span>
+        </div>
+        <div class="logic-stack">
+          <article>
+            <span class="logic-index">01</span>
+            <div>
+              <h2>土壤与处理</h2>
+              <p>磷水平、硒形态、pH、有效磷和铁铝钙背景先锁定。</p>
+            </div>
+          </article>
+          <article>
+            <span class="logic-index">02</span>
+            <div>
+              <h2>吸收与转运</h2>
+              <p>区分浓度、累积量、吸收量、转运系数和器官分配。</p>
+            </div>
+          </article>
+          <article>
+            <span class="logic-index">03</span>
+            <div>
+              <h2>种质与稳定性</h2>
+              <p>低磷产量、施肥响应、获取/利用效率和 G×E 分开评价。</p>
+            </div>
+          </article>
+        </div>
+        <div class="board-foot">
+          <div><strong>14</strong><span>核验文献</span></div>
+          <div><strong>3</strong><span>结论层级</span></div>
+          <div><strong>2</strong><span>本地脚本</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-shell section-block" id="workflow">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> RESEARCH WORKFLOW</p>
+          <h2>从选题到结论的七步研究链</h2>
+        </div>
+        <p>选择任一阶段，查看该阶段应交付什么、最容易出现什么错误。</p>
+      </div>
+
+      <div class="workflow-shell">
+        <div class="workflow-steps" role="tablist" aria-label="研究流程阶段">
+          <button class="workflow-step is-active" type="button" role="tab" aria-selected="true" data-step="0">
+            <span>01</span><strong>定义问题边界</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="1">
+            <span>02</span><strong>检索与去重</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="2">
+            <span>03</span><strong>双人筛选</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="3">
+            <span>04</span><strong>提取证据</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="4">
+            <span>05</span><strong>评价可比性</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="5">
+            <span>06</span><strong>分析与综合</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="6">
+            <span>07</span><strong>形成审慎结论</strong>
+          </button>
+        </div>
+
+        <article class="workflow-detail" role="tabpanel" aria-live="polite">
+          <div class="detail-kicker" id="step-kicker">阶段 01 · 先定义，再检索</div>
+          <h3 id="step-title">建立磷硒问题矩阵</h3>
+          <p id="step-description"></p>
+          <div class="detail-grid">
+            <div>
+              <span class="detail-label">本阶段交付</span>
+              <ul id="step-deliverables"></ul>
+            </div>
+            <div class="guardrail">
+              <span class="detail-label">核心防线</span>
+              <p id="step-guardrail"></p>
+            </div>
+          </div>
+          <button class="button button-secondary detail-action" type="button" id="use-step-prompt">
+            用这一阶段生成提示词
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="prompt-lab">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> PROMPT STUDIO</p>
+          <h2>研究方向提示词工坊</h2>
+        </div>
+        <p>填写研究边界，自动生成可直接粘贴到 Codex 的任务指令。</p>
+      </div>
+
+      <div class="prompt-layout">
+        <form class="prompt-form" id="prompt-form">
+          <label class="field">
+            <span>研究任务</span>
+            <select id="task-type">
+              <option value="review">研究进展与证据综合</option>
+              <option value="search">系统检索方案</option>
+              <option value="germplasm">种质评价与数据分析</option>
+              <option value="design">P × Se × G 试验设计</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>作物或种质</span>
+            <input id="crop-input" type="text" value="小麦，多基因型种质" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>磷处理边界</span>
+            <input id="p-input" type="text" value="低磷 P0 与足磷 P100 kg/ha" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>硒处理边界</span>
+            <input id="se-input" type="text" value="亚硒酸盐、硒酸盐与有机硒；对照组与加硒组" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>关键终点</span>
+            <input id="outcome-input" type="text" value="产量、生物量、P/Se 浓度、累积量、转运系数与交互作用" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>数据文件路径（可选）</span>
+            <input id="data-input" type="text" value="" placeholder="例如：.\trials.csv" autocomplete="off">
+          </label>
+          <div class="prompt-form-actions">
+            <button class="button button-primary" type="button" id="generate-prompt">重新生成</button>
+            <button class="button button-secondary" type="button" id="download-prompt">下载提示词</button>
+          </div>
+        </form>
+
+        <div class="prompt-output-wrap">
+          <div class="prompt-output-head">
+            <span>Codex prompt</span>
+            <button class="inline-copy" type="button" id="copy-prompt">复制全文</button>
+          </div>
+          <textarea id="prompt-output" readonly aria-label="生成的 Codex 提示词"></textarea>
+          <p class="prompt-note">生成结果只组织问题和方法，不预设磷硒“促进”或“拮抗”，也不虚构缺失数据。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="evidence-map">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> EVIDENCE MAP</p>
+          <h2>条件分层的证据地图</h2>
+        </div>
+        <p>检索已核验研究，观察同一问题如何随作物、硒形态和终点改变。</p>
+      </div>
+
+      <div class="evidence-toolbar">
+        <label class="search-field">
+          <span class="sr-only">搜索证据</span>
+          <input id="evidence-search" type="search" placeholder="搜索作物、机制、终点或作者">
+        </label>
+        <label class="compact-field">
+          <span>作物/类型</span>
+          <select id="crop-filter">
+            <option value="all">全部</option>
+            <option value="rice">水稻</option>
+            <option value="wheat">小麦</option>
+            <option value="maize">玉米</option>
+            <option value="chickpea">鹰嘴豆</option>
+            <option value="review">综述</option>
+          </select>
+        </label>
+        <label class="compact-field">
+          <span>终点</span>
+          <select id="endpoint-filter">
+            <option value="all">全部</option>
+            <option value="uptake">吸收与转运</option>
+            <option value="accumulation">浓度与累积</option>
+            <option value="germplasm">种质与稳定性</option>
+            <option value="method">方法规范</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-shell">
+        <table class="evidence-table">
+          <thead>
+            <tr>
+              <th>研究条件</th>
+              <th>可支持的判断</th>
+              <th>不能越过的边界</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody id="evidence-body"></tbody>
+        </table>
+      </div>
+      <p class="result-count" id="evidence-count" aria-live="polite"></p>
+
+      <div class="caution-strip">
+        <strong>结论纪律</strong>
+        <span>单研究证据 → 条件性证据 → 跨研究综合。硒浓度下降不等于硒累积量下降，相关关系也不自动等于因果机制。</span>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="metric-lab">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> METRIC LAB</p>
+          <h2>种质表现快速计算</h2>
+        </div>
+        <p>用低磷与足磷处理均值核对相对产量、响应性与养分效率，不自动给材料贴“高效”标签。</p>
+      </div>
+
+      <div class="metric-layout">
+        <form class="metric-form" id="metric-form">
+          <fieldset>
+            <legend>产量与磷吸收</legend>
+            <label class="field"><span>低磷产量 t/ha</span><input id="yield-low" type="number" min="0" step="0.01" placeholder="例如 4.20"></label>
+            <label class="field"><span>足磷产量 t/ha</span><input id="yield-high" type="number" min="0" step="0.01" placeholder="例如 6.10"></label>
+            <label class="field"><span>低磷吸收量 g/ha</span><input id="p-low" type="number" min="0" step="0.01" placeholder="例如 12000"></label>
+            <label class="field"><span>足磷吸收量 g/ha</span><input id="p-high" type="number" min="0" step="0.01" placeholder="例如 18000"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>硒累积（可选）</legend>
+            <label class="field"><span>低磷 Se 累积量 mg/ha</span><input id="se-low" type="number" min="0" step="0.01" placeholder="可选"></label>
+            <label class="field"><span>足磷 Se 累积量 mg/ha</span><input id="se-high" type="number" min="0" step="0.01" placeholder="可选"></label>
+          </fieldset>
+
+          <div class="metric-actions">
+            <button class="button button-primary" type="submit">计算指标</button>
+            <button class="button button-secondary" type="button" id="reset-metrics">清空</button>
+          </div>
+          <p class="field-help" id="metric-error" role="alert"></p>
+        </form>
+
+        <div class="metric-results" aria-live="polite">
+          <div class="metric-result-head">
+            <span>当前数据读数</span>
+            <span id="metric-status">等待输入</span>
+          </div>
+          <div class="metric-readout">
+            <article>
+              <span>相对产量</span>
+              <strong id="relative-yield">—</strong>
+              <div class="meter"><i id="relative-yield-bar"></i></div>
+              <small>低磷产量 ÷ 足磷产量</small>
+            </article>
+            <article>
+              <span>施肥产量响应</span>
+              <strong id="yield-response">—</strong>
+              <div class="meter"><i id="yield-response-bar"></i></div>
+              <small>(足磷 − 低磷) ÷ 低磷</small>
+            </article>
+            <article>
+              <span>相对磷获取</span>
+              <strong id="p-ratio">—</strong>
+              <div class="meter"><i id="p-ratio-bar"></i></div>
+              <small>低磷吸收 ÷ 足磷吸收</small>
+            </article>
+            <article>
+              <span>相对硒累积</span>
+              <strong id="se-ratio">—</strong>
+              <div class="meter"><i id="se-ratio-bar"></i></div>
+              <small>低磷 Se 累积 ÷ 足磷 Se 累积</small>
+            </article>
+          </div>
+          <div class="metric-interpretation" id="metric-interpretation">
+            <strong>解释边界</strong>
+            <p>计算器只显示当前输入之间的关系。判断“高效种质”还必须结合重复、环境稳定性、产量水平与选择目标。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="toolkit">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> EXECUTION KIT</p>
+          <h2>本地执行与研究准备</h2>
+        </div>
+        <p>模板可直接下载，命令可复制运行。当前基础脚本只依赖 Python 标准库。</p>
+      </div>
+
+      <div class="toolkit-grid">
+        <article class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-code">CSV</span>
+            <span>证据台账</span>
+          </div>
+          <h3>证据提取模板</h3>
+          <p>记录处理、单位、对照、效应方向、不确定度、交互检验与研究局限。</p>
+          <button class="button button-secondary" type="button" data-download-template="evidence">下载模板</button>
+        </article>
+        <article class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-code">CSV</span>
+            <span>种质试验</span>
+          </div>
+          <h3>长表数据模板</h3>
+          <p>每个环境 × 基因型 × 处理 × 重复一行，保留原始观测而不是先平均。</p>
+          <button class="button button-secondary" type="button" data-download-template="trial">下载模板</button>
+        </article>
+        <article class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-code">RIS</span>
+            <span>文献库</span>
+          </div>
+          <h3>Zotero 文献入口</h3>
+          <p>本地已保存 14 条核验文献，可复制路径后在 Zotero 中导入。</p>
+          <button class="button button-secondary" type="button" data-copy-value="C:\Users\116机房教师端\.codex\skills\p-se-crop-germplasm-review\assets\reference-library.ris">复制文件路径</button>
+        </article>
+      </div>
+
+      <div class="command-grid">
+        <article class="command-card">
+          <div class="command-head">
+            <span>检查证据台账</span>
+            <button class="inline-copy" type="button" data-copy-target="audit-command">复制</button>
+          </div>
+          <pre><code id="audit-command">$skill = Join-Path $env:USERPROFILE '.codex\skills\p-se-crop-germplasm-review'
+python -X utf8 (Join-Path $skill 'scripts\audit_evidence.py') '.\evidence.csv'</code></pre>
+        </article>
+        <article class="command-card">
+          <div class="command-head">
+            <span>汇总种质试验</span>
+            <button class="inline-copy" type="button" data-copy-target="summary-command">复制</button>
+          </div>
+          <pre><code id="summary-command">python -X utf8 (Join-Path $skill 'scripts\summarize_trials.py') `
+  '.\trials.csv' --low-label 'P0' --high-label 'P100' `
+  --output-dir '.\analysis'</code></pre>
+        </article>
+      </div>
+
+      <div class="checklist-card">
+        <div class="checklist-head">
+          <div>
+            <span class="eyebrow"><span></span> READINESS CHECK</span>
+            <h3>开始研究前的准备清单</h3>
+          </div>
+          <strong id="checklist-progress-label">0 / 6</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true"><i id="checklist-progress"></i></div>
+        <div class="checklist-items" id="checklist-items">
+          <label><input type="checkbox" data-check="scope"> 已明确作物、种质和目标推断层级</label>
+          <label><input type="checkbox" data-check="p"> 已记录磷形态、水平和单位</label>
+          <label><input type="checkbox" data-check="se"> 已记录硒形态、水平和施用方式</label>
+          <label><input type="checkbox" data-check="endpoint"> 已区分浓度、累积量、转运和产量终点</label>
+          <label><input type="checkbox" data-check="design"> 已核对重复、区组和环境结构</label>
+          <label><input type="checkbox" data-check="log"> 已保留数据库、检索式和执行日期</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block mcp-section" id="mcp">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> MODEL CONTEXT PROTOCOL</p>
+          <h2>MCP：AI 与外部工具之间的标准接口</h2>
+        </div>
+        <p>MCP 负责“能连接什么”，skill 负责“应该怎样完成任务”。</p>
+      </div>
+
+      <div class="mcp-hero">
+        <div>
+          <span class="mcp-acronym">Model Context Protocol</span>
+          <p>
+            MCP 让 AI 应用通过统一协议调用外部服务器提供的工具与数据能力。
+            对 Codex 而言，MCP 可以把文献库、代码仓库、浏览器或数据库接入研究过程。
+          </p>
+        </div>
+        <div class="connector-diagram" aria-label="Skill、MCP 与数据工具的关系">
+          <div class="connector-node">
+            <small>方法</small>
+            <strong>Skill</strong>
+            <span>如何研究</span>
+          </div>
+          <div class="connector-line" aria-hidden="true"><i></i></div>
+          <div class="connector-node connector-node-primary">
+            <small>接口</small>
+            <strong>MCP</strong>
+            <span>怎样连接</span>
+          </div>
+          <div class="connector-line" aria-hidden="true"><i></i></div>
+          <div class="connector-node">
+            <small>能力</small>
+            <strong>Tools</strong>
+            <span>数据与行动</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr><th>维度</th><th>Skill</th><th>MCP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>核心作用</td><td>规定研究方法、证据标准和输出形态</td><td>标准化工具、资源与服务器的连接</td></tr>
+            <tr><td>主要内容</td><td>提示词、流程、脚本、模板、参考资料</td><td>工具接口、资源接口、请求与响应</td></tr>
+            <tr><td>磷硒研究示例</td><td>按 P 水平、Se 形态与终点做证据分层</td><td>连接 Zotero、数据库或代码仓库</td></tr>
+            <tr><td>是否必需</td><td>本项目的核心工作流</td><td>不是当前 skill 的启动前提</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mcp-notes">
+        <article>
+          <span>01</span>
+          <h3>提高连接效率</h3>
+          <p>同一外部系统可按 MCP 标准接入不同 AI 客户端，减少反复开发专用接口。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>不保证答案正确</h3>
+          <p>MCP 解决数据通路，不证明数据质量、研究设计或结论方向。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>最小权限原则</h3>
+          <p>优先只读接入；删除、提交、发送等写操作必须逐次确认。</p>
+        </article>
+      </div>
+
+      <div class="official-links">
+        <span>官方资料</span>
+        <a href="https://developers.openai.com/plugins/build/app-quickstart.md" target="_blank" rel="noreferrer">MCP server 快速入门</a>
+        <a href="https://developers.openai.com/cookbook/examples/partners/mcp_powered_voice_agents/mcp_powered_agents_cookbook" target="_blank" rel="noreferrer">OpenAI MCP 示例</a>
+        <a href="https://developers.openai.com/zh-Hans/blog/skyscanner-codex-jetbrains-mcp" target="_blank" rel="noreferrer">Codex + IDE MCP 案例</a>
+      </div>
+    </section>
+
+    <section class="section-shell section-bottom" id="references">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> VERIFIED REFERENCES</p>
+          <h2>核心核验文献</h2>
+        </div>
+        <p>完整文献库保存在本地 skill 的 RIS 文件中；以下链接用于快速核查。</p>
+      </div>
+      <div class="reference-grid">
+        <a href="https://doi.org/10.3389/fpls.2020.586421" target="_blank" rel="noreferrer">
+          <span>综述 · 2020</span>
+          <strong>硒生物强化与植物元素互作</strong>
+          <small>Zhou et al. · Front Plant Sci</small>
+        </a>
+        <a href="https://doi.org/10.1111/nph.12596" target="_blank" rel="noreferrer">
+          <span>机制 · 2014</span>
+          <strong>OsPT2 介导水稻亚硒酸盐吸收</strong>
+          <small>Zhang et al. · New Phytologist</small>
+        </a>
+        <a href="https://doi.org/10.1186/s12870-023-04227-6" target="_blank" rel="noreferrer">
+          <span>小麦 · 2023</span>
+          <strong>磷水平与三种硒形态的 uptake 与转运</strong>
+          <small>Hu et al. · BMC Plant Biology</small>
+        </a>
+        <a href="https://doi.org/10.11869/j.issn.1000-8551.2023.02.0379" target="_blank" rel="noreferrer">
+          <span>小麦 · 2023</span>
+          <strong>磷硒配施、硒吸收与土壤硒形态</strong>
+          <small>胡彩霞等 · 核农学报</small>
+        </a>
+        <a href="https://doi.org/10.1017/S1479262124000236" target="_blank" rel="noreferrer">
+          <span>种质 · 2024</span>
+          <strong>鹰嘴豆低磷与高磷种质评价</strong>
+          <small>Kumar et al. · Plant Genetic Resources</small>
+        </a>
+        <a href="https://doi.org/10.1136/bmj.n71" target="_blank" rel="noreferrer">
+          <span>方法 · 2021</span>
+          <strong>PRISMA 2020 系统综述报告规范</strong>
+          <small>Page et al. · BMJ</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <div>
+      <span class="brand-mark small" aria-hidden="true"><span>P</span><span>Se</span></span>
+      <p>磷硒互作研究中枢 · 本地离线可用</p>
+    </div>
+    <p>所有研究结论以原始文献、原始数据和明确统计结果为边界。</p>
+    <span id="footer-year"></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-note">网页的提示词生成、筛选与计算功能需要启用 JavaScript；正文内容仍可直接阅读。</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

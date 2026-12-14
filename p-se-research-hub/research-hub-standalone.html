@@ -1,0 +1,3009 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="磷硒互作与作物养分高效种质评价研究中枢，整合可追溯证据、研究流程、提示词生成与效率计算。">
+  <meta name="color-scheme" content="light dark">
+  <title>磷硒互作研究中枢</title>
+  <style>
+:root {
+  --bg: #f3f0e7;
+  --surface: #fbfaf6;
+  --surface-strong: #ffffff;
+  --surface-soft: #e8e4d9;
+  --text: #17231e;
+  --muted: #617068;
+  --line: #d7d1c4;
+  --primary: #17624d;
+  --primary-strong: #0f4939;
+  --primary-soft: #d9ebe3;
+  --accent: #c66a28;
+  --accent-soft: #f5dfcd;
+  --blue: #315f75;
+  --blue-soft: #dae8ef;
+  --danger: #9e3c32;
+  --shadow: 0 18px 50px rgba(32, 46, 39, 0.09);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 11px;
+  --content: 1240px;
+  --header: 76px;
+  --font-sans: "Aptos", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  --font-serif: "Iowan Old Style", "Songti SC", "STSong", Georgia, serif;
+}
+
+html[data-theme="dark"] {
+  --bg: #101713;
+  --surface: #17221c;
+  --surface-strong: #1c2922;
+  --surface-soft: #23332b;
+  --text: #edf4ee;
+  --muted: #a3b3aa;
+  --line: #35483f;
+  --primary: #65c4a2;
+  --primary-strong: #9be0c6;
+  --primary-soft: #1c4939;
+  --accent: #ef9d63;
+  --accent-soft: #4d2f20;
+  --blue: #8ec3da;
+  --blue-soft: #243f4b;
+  --danger: #ff9c8e;
+  --shadow: 0 20px 55px rgba(0, 0, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 24px);
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 0%, rgba(23, 98, 77, 0.13), transparent 34rem),
+    radial-gradient(circle at 94% 12%, rgba(198, 106, 40, 0.11), transparent 28rem),
+    var(--bg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  opacity: 0.34;
+  background-image:
+    linear-gradient(rgba(127, 127, 127, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 127, 127, 0.04) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black, transparent 74%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  outline-offset: 3px;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 14px;
+  color: var(--surface);
+  background: var(--text);
+  border-radius: 8px;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.section-shell {
+  width: min(calc(100% - 48px), var(--content));
+  margin-inline: auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  min-height: var(--header);
+  padding: 10px max(24px, calc((100vw - var(--content)) / 2));
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 86%, transparent);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.brand {
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  min-width: 62px;
+  height: 38px;
+  overflow: hidden;
+  color: var(--surface);
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--primary);
+  border-radius: 12px;
+}
+
+.brand-mark span {
+  display: grid;
+  place-items: center;
+  width: 50%;
+  height: 100%;
+}
+
+.brand-mark span:last-child {
+  color: var(--text);
+  background: var(--accent);
+}
+
+.brand-mark.small {
+  min-width: 51px;
+  height: 31px;
+  font-size: 13px;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-copy strong {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+}
+
+.brand-copy small {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.site-nav a {
+  padding: 8px 11px;
+  color: var(--muted);
+  font-size: 13px;
+  border-radius: 999px;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a.is-active {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.theme-toggle,
+.menu-toggle {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
+.theme-icon {
+  font-size: 16px;
+}
+
+.theme-label {
+  font-size: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  justify-self: end;
+  margin-right: 8px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(340px, 0.82fr);
+  gap: clamp(40px, 7vw, 96px);
+  align-items: center;
+  min-height: calc(100svh - var(--header));
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+.eyebrow {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0 0 18px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.eyebrow span {
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+
+.hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 5vw, 70px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.hero h1 > span,
+.hero h1 em {
+  display: inline-block;
+}
+
+.hero h1 em {
+  color: var(--primary);
+  font-style: normal;
+}
+
+.hero-lead {
+  max-width: 650px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 43px;
+  padding: 10px 17px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  color: var(--surface);
+  background: var(--primary);
+}
+
+.button-primary:hover {
+  background: var(--primary-strong);
+}
+
+.button-secondary {
+  color: var(--text);
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.button-secondary:hover {
+  background: var(--surface-soft);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+}
+
+.skill-invocation {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 28px;
+  padding: 9px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.skill-invocation code {
+  overflow: hidden;
+  color: var(--primary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terminal-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.inline-copy {
+  padding: 3px 7px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.inline-copy:hover {
+  text-decoration: underline;
+}
+
+.hero-board {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.board-head,
+.board-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+}
+
+.board-head {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--line);
+}
+
+.status-light {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.status-light::before {
+  width: 7px;
+  height: 7px;
+  content: "";
+  background: var(--primary);
+  border-radius: 50%;
+}
+
+.logic-stack {
+  padding: 8px 22px;
+}
+
+.logic-stack article {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.logic-stack article:last-child {
+  border-bottom: 0;
+}
+
+.logic-index {
+  padding-top: 2px;
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 19px;
+}
+
+.logic-stack h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 500;
+}
+
+.logic-stack p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.board-foot {
+  gap: 12px;
+  background: var(--surface-soft);
+}
+
+.board-foot div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.board-foot strong {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.board-foot span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.section-block {
+  padding-block: clamp(72px, 9vw, 122px);
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 430px);
+  gap: 36px;
+  align-items: end;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.1vw, 54px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.section-heading > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workflow-shell {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.66fr) minmax(0, 1.34fr);
+  gap: 24px;
+}
+
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.workflow-step {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 13px 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.workflow-step span {
+  color: var(--muted);
+  font-family: var(--font-serif);
+  font-size: 14px;
+}
+
+.workflow-step strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.workflow-step:hover {
+  background: var(--surface-soft);
+}
+
+.workflow-step.is-active {
+  color: var(--surface);
+  background: var(--primary);
+}
+
+.workflow-step.is-active span {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.workflow-detail {
+  min-height: 480px;
+  padding: clamp(26px, 4vw, 46px);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--primary-soft) 70%, transparent), transparent 55%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.detail-kicker {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.workflow-detail h3 {
+  margin: 18px 0 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 500;
+  line-height: 1.18;
+}
+
+.workflow-detail > p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.detail-grid > div {
+  padding: 18px;
+  background: color-mix(in srgb, var(--surface-strong) 72%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.detail-label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.detail-grid ul {
+  padding-left: 18px;
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.detail-grid li + li {
+  margin-top: 6px;
+}
+
+.guardrail {
+  border-left: 3px solid var(--accent);
+}
+
+.guardrail p {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.detail-action {
+  margin-top: 24px;
+}
+
+.prompt-layout,
+.metric-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.prompt-form,
+.metric-form,
+.prompt-output-wrap,
+.metric-results {
+  padding: clamp(22px, 3vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.prompt-form {
+  display: grid;
+  gap: 17px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+}
+
+.field > span,
+.compact-field > span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.field input,
+.field select,
+.search-field input,
+.compact-field select,
+.prompt-output-wrap textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  color: var(--text);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.field input:hover,
+.field select:hover,
+.search-field input:hover,
+.compact-field select:hover,
+.prompt-output-wrap textarea:hover {
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--line));
+}
+
+.prompt-form-actions,
+.metric-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.prompt-output-wrap {
+  display: flex;
+  min-height: 520px;
+  flex-direction: column;
+  background: var(--surface-strong);
+}
+
+.prompt-output-head,
+.metric-result-head,
+.command-head,
+.checklist-head,
+.tool-card-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.prompt-output-head {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prompt-output-wrap textarea {
+  min-height: 400px;
+  flex: 1;
+  resize: vertical;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.prompt-note,
+.field-help {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.evidence-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) 170px 170px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.search-field input,
+.compact-field select {
+  min-height: 44px;
+}
+
+.compact-field {
+  display: grid;
+  gap: 6px;
+}
+
+.table-shell {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.evidence-table,
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.evidence-table {
+  min-width: 850px;
+}
+
+.evidence-table th,
+.evidence-table td,
+.compare-table th,
+.compare-table td {
+  padding: 16px 18px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.evidence-table th,
+.compare-table th {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--surface-soft);
+}
+
+.evidence-table tr:last-child td,
+.compare-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.evidence-table td {
+  font-size: 13px;
+}
+
+.evidence-table td:first-child {
+  width: 22%;
+}
+
+.evidence-table td:nth-child(2) {
+  width: 31%;
+}
+
+.evidence-table td:nth-child(3) {
+  color: var(--muted);
+}
+
+.study-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.study-context {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.evidence-table a {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.evidence-table a:hover {
+  text-decoration: underline;
+}
+
+.result-count {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.caution-strip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 15px;
+  align-items: start;
+  margin-top: 20px;
+  padding: 16px 18px;
+  color: var(--text);
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.caution-strip strong {
+  font-size: 12px;
+}
+
+.caution-strip span {
+  color: color-mix(in srgb, var(--text) 76%, var(--muted));
+  font-size: 12px;
+}
+
+.metric-form fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 0 0 24px;
+  margin: 0 0 24px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.metric-form legend {
+  grid-column: 1 / -1;
+  padding: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+
+.metric-actions {
+  grid-column: 1 / -1;
+}
+
+.field-help {
+  min-height: 18px;
+  color: var(--danger);
+}
+
+.metric-results {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--blue-soft) 62%, transparent), transparent 60%),
+    var(--surface);
+}
+
+.metric-result-head {
+  padding-bottom: 15px;
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--line);
+  text-transform: uppercase;
+}
+
+.metric-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.metric-readout article {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px;
+  background: color-mix(in srgb, var(--surface-strong) 75%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.metric-readout article > span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.metric-readout strong {
+  margin: 4px 0;
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.metric-readout small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.meter {
+  height: 5px;
+  margin: 8px 0 10px;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 999px;
+}
+
+.meter i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width 280ms ease;
+}
+
+.metric-readout article:nth-child(2) .meter i {
+  background: var(--accent);
+}
+
+.metric-readout article:nth-child(3) .meter i {
+  background: var(--blue);
+}
+
+.metric-readout article:nth-child(4) .meter i {
+  background: var(--primary-strong);
+}
+
+.metric-interpretation {
+  padding: 18px;
+  margin-top: auto;
+  background: color-mix(in srgb, var(--surface-strong) 70%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.metric-interpretation strong {
+  font-size: 12px;
+}
+
+.metric-interpretation p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.toolkit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.tool-card,
+.command-card,
+.checklist-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-card-head {
+  justify-content: flex-start;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tool-code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 25px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--primary-soft);
+  border-radius: 6px;
+}
+
+.tool-card h3 {
+  margin: 18px 0 8px;
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.tool-card p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tool-card .button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.command-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.command-card {
+  min-width: 0;
+}
+
+.command-head {
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+pre {
+  max-width: 100%;
+  padding: 16px;
+  margin: 0;
+  overflow-x: auto;
+  color: #e8f1ec;
+  background: #13221b;
+  border-radius: var(--radius-sm);
+}
+
+html[data-theme="dark"] pre {
+  border: 1px solid var(--line);
+}
+
+pre code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.checklist-card {
+  margin-top: 16px;
+}
+
+.checklist-head {
+  align-items: flex-end;
+}
+
+.checklist-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.checklist-head > strong {
+  color: var(--primary);
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.progress-track {
+  height: 6px;
+  margin: 20px 0;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 999px;
+}
+
+.progress-track i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  border-radius: inherit;
+  transition: width 240ms ease;
+}
+
+.checklist-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.checklist-items label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.checklist-items input {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+
+.mcp-section {
+  position: relative;
+}
+
+.mcp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(340px, 1.12fr);
+  gap: 40px;
+  align-items: center;
+  padding: clamp(26px, 4vw, 44px);
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--primary-soft) 86%, transparent), transparent 62%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.mcp-acronym {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mcp-hero p {
+  max-width: 560px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.connector-diagram {
+  display: grid;
+  grid-template-columns: 1fr 45px 1fr 45px 1fr;
+  align-items: center;
+}
+
+.connector-node {
+  display: flex;
+  min-height: 132px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.connector-node-primary {
+  color: var(--surface);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.connector-node small {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.connector-node strong {
+  margin: 4px 0;
+  font-family: var(--font-serif);
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.connector-node span {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.connector-line {
+  position: relative;
+  height: 1px;
+  background: var(--line);
+}
+
+.connector-line::after {
+  position: absolute;
+  top: -3px;
+  right: 0;
+  width: 7px;
+  height: 7px;
+  content: "";
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.compare-table-wrap {
+  margin-top: 20px;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.compare-table {
+  min-width: 700px;
+}
+
+.compare-table td:first-child {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.compare-table td {
+  font-size: 13px;
+}
+
+.mcp-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  margin-top: 20px;
+  overflow: hidden;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.mcp-notes article {
+  padding: 25px;
+  background: var(--surface);
+}
+
+.mcp-notes span {
+  color: var(--accent);
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.mcp-notes h3 {
+  margin: 10px 0 7px;
+  font-size: 16px;
+}
+
+.mcp-notes p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.official-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.official-links span {
+  color: var(--muted);
+}
+
+.official-links a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  text-underline-offset: 4px;
+}
+
+.section-bottom {
+  padding-block: clamp(70px, 9vw, 112px);
+  border-top: 1px solid var(--line);
+}
+
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.reference-grid a {
+  display: flex;
+  min-height: 154px;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.reference-grid a:hover {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+.reference-grid span {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.reference-grid strong {
+  margin: 12px 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.reference-grid small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.site-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+  padding-block: 30px;
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer > p {
+  text-align: center;
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  max-width: min(360px, calc(100vw - 48px));
+  padding: 11px 15px;
+  color: var(--surface);
+  font-size: 12px;
+  background: var(--text);
+  border-radius: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.noscript-note {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  max-width: 380px;
+  padding: 12px;
+  color: var(--surface);
+  background: var(--danger);
+  border-radius: 8px;
+}
+
+@media (max-width: 1080px) {
+  .site-nav {
+    gap: 0;
+    padding-inline: 8px;
+  }
+
+  .site-nav a {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 6vw, 68px);
+  }
+}
+
+@media (max-width: 880px) {
+  .section-shell {
+    width: min(calc(100% - 34px), var(--content));
+  }
+
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+    padding-inline: 17px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 17px;
+    left: 17px;
+    display: none;
+    flex-direction: column;
+    padding: 10px;
+    background: var(--surface-strong);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 11px 12px;
+    border-radius: 8px;
+  }
+
+  .theme-label {
+    display: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-block: 68px 78px;
+  }
+
+  .hero-board {
+    max-width: 620px;
+  }
+
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .workflow-shell,
+  .prompt-layout,
+  .metric-layout,
+  .mcp-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .workflow-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .workflow-detail {
+    min-height: 0;
+  }
+
+  .toolkit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .command-grid,
+  .reference-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mcp-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .connector-diagram {
+    min-width: 560px;
+  }
+
+  .mcp-hero > div:last-child {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+}
+
+@media (max-width: 620px) {
+  body {
+    font-size: 15px;
+  }
+
+  .section-shell {
+    width: min(calc(100% - 24px), var(--content));
+  }
+
+  .brand-copy small {
+    display: none;
+  }
+
+  .brand-mark {
+    min-width: 54px;
+  }
+
+  .topbar {
+    padding-inline: 12px;
+  }
+
+  .hero {
+    padding-block: 50px 62px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9.3vw, 38px);
+  }
+
+  .hero-lead {
+    font-size: 15px;
+  }
+
+  .skill-invocation {
+    width: 100%;
+  }
+
+  .board-foot {
+    gap: 5px;
+    padding-inline: 15px;
+  }
+
+  .section-block {
+    padding-block: 68px;
+  }
+
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .workflow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid,
+  .metric-readout,
+  .checklist-items,
+  .evidence-toolbar,
+  .command-grid,
+  .reference-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-form fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-form legend,
+  .metric-actions {
+    grid-column: 1;
+  }
+
+  .prompt-form,
+  .metric-form,
+  .prompt-output-wrap,
+  .metric-results,
+  .tool-card,
+  .command-card,
+  .checklist-card {
+    padding: 19px;
+  }
+
+  .caution-strip {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .mcp-hero {
+    padding: 20px;
+  }
+
+  .connector-diagram {
+    min-width: 520px;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .site-footer > div {
+    justify-content: center;
+  }
+
+  .site-footer > p {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media print {
+  body::before,
+  .topbar,
+  .hero-actions,
+  .prompt-form,
+  .prompt-output-wrap .inline-copy,
+  .evidence-toolbar,
+  .metric-form,
+  .toolkit-grid .button,
+  .command-grid,
+  .toast {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .section-shell {
+    width: 100%;
+  }
+
+  .section-block,
+  .section-bottom {
+    padding-block: 28px;
+    break-inside: avoid;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+    padding-block: 20px;
+  }
+
+  .hero-board,
+  .prompt-output-wrap,
+  .metric-results,
+  .workflow-detail,
+  .tool-card,
+  .checklist-card,
+  .mcp-hero,
+  .compare-table-wrap,
+  .reference-grid a {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .evidence-table {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="返回总览">
+      <span class="brand-mark" aria-hidden="true">
+        <span>P</span><span>Se</span>
+      </span>
+      <span class="brand-copy">
+        <strong>磷硒研究中枢</strong>
+        <small>Evidence-led research workspace</small>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span aria-hidden="true">☰</span>
+      <span class="sr-only">打开导航</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="主导航">
+      <a href="#workflow">工作流</a>
+      <a href="#prompt-lab">提示词工坊</a>
+      <a href="#evidence-map">证据地图</a>
+      <a href="#metric-lab">效率计算</a>
+      <a href="#toolkit">执行工具</a>
+      <a href="#mcp">MCP</a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深浅色主题">
+      <span class="theme-icon" aria-hidden="true">◐</span>
+      <span class="theme-label">主题</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero section-shell" id="overview">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> P × Se × GENOTYPE</p>
+        <h1><span>让每一个磷硒结论，</span><br><em>都有证据与数据边界。</em></h1>
+        <p class="hero-lead">
+          面向“磷硒互作与作物养分高效种质评价研究进展”的本地研究工作台。
+          从问题矩阵、检索与证据提取，到种质效率计算、结论审慎表达，形成一条可追踪的研究链。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#prompt-lab">生成研究提示词</a>
+          <a class="button button-secondary" href="#workflow">查看完整流程</a>
+        </div>
+        <div class="skill-invocation">
+          <span class="terminal-dot" aria-hidden="true"></span>
+          <code id="skill-command">$p-se-crop-germplasm-review</code>
+          <button class="inline-copy" type="button" data-copy-target="skill-command">复制</button>
+        </div>
+      </div>
+
+      <aside class="hero-board" aria-label="研究逻辑概览">
+        <div class="board-head">
+          <span>研究判断链</span>
+          <span class="status-light">条件分层</span>
+        </div>
+        <div class="logic-stack">
+          <article>
+            <span class="logic-index">01</span>
+            <div>
+              <h2>土壤与处理</h2>
+              <p>磷水平、硒形态、pH、有效磷和铁铝钙背景先锁定。</p>
+            </div>
+          </article>
+          <article>
+            <span class="logic-index">02</span>
+            <div>
+              <h2>吸收与转运</h2>
+              <p>区分浓度、累积量、吸收量、转运系数和器官分配。</p>
+            </div>
+          </article>
+          <article>
+            <span class="logic-index">03</span>
+            <div>
+              <h2>种质与稳定性</h2>
+              <p>低磷产量、施肥响应、获取/利用效率和 G×E 分开评价。</p>
+            </div>
+          </article>
+        </div>
+        <div class="board-foot">
+          <div><strong>14</strong><span>核验文献</span></div>
+          <div><strong>3</strong><span>结论层级</span></div>
+          <div><strong>2</strong><span>本地脚本</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-shell section-block" id="workflow">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> RESEARCH WORKFLOW</p>
+          <h2>从选题到结论的七步研究链</h2>
+        </div>
+        <p>选择任一阶段，查看该阶段应交付什么、最容易出现什么错误。</p>
+      </div>
+
+      <div class="workflow-shell">
+        <div class="workflow-steps" role="tablist" aria-label="研究流程阶段">
+          <button class="workflow-step is-active" type="button" role="tab" aria-selected="true" data-step="0">
+            <span>01</span><strong>定义问题边界</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="1">
+            <span>02</span><strong>检索与去重</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="2">
+            <span>03</span><strong>双人筛选</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="3">
+            <span>04</span><strong>提取证据</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="4">
+            <span>05</span><strong>评价可比性</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="5">
+            <span>06</span><strong>分析与综合</strong>
+          </button>
+          <button class="workflow-step" type="button" role="tab" aria-selected="false" data-step="6">
+            <span>07</span><strong>形成审慎结论</strong>
+          </button>
+        </div>
+
+        <article class="workflow-detail" role="tabpanel" aria-live="polite">
+          <div class="detail-kicker" id="step-kicker">阶段 01 · 先定义，再检索</div>
+          <h3 id="step-title">建立磷硒问题矩阵</h3>
+          <p id="step-description"></p>
+          <div class="detail-grid">
+            <div>
+              <span class="detail-label">本阶段交付</span>
+              <ul id="step-deliverables"></ul>
+            </div>
+            <div class="guardrail">
+              <span class="detail-label">核心防线</span>
+              <p id="step-guardrail"></p>
+            </div>
+          </div>
+          <button class="button button-secondary detail-action" type="button" id="use-step-prompt">
+            用这一阶段生成提示词
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="prompt-lab">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> PROMPT STUDIO</p>
+          <h2>研究方向提示词工坊</h2>
+        </div>
+        <p>填写研究边界，自动生成可直接粘贴到 Codex 的任务指令。</p>
+      </div>
+
+      <div class="prompt-layout">
+        <form class="prompt-form" id="prompt-form">
+          <label class="field">
+            <span>研究任务</span>
+            <select id="task-type">
+              <option value="review">研究进展与证据综合</option>
+              <option value="search">系统检索方案</option>
+              <option value="germplasm">种质评价与数据分析</option>
+              <option value="design">P × Se × G 试验设计</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>作物或种质</span>
+            <input id="crop-input" type="text" value="小麦，多基因型种质" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>磷处理边界</span>
+            <input id="p-input" type="text" value="低磷 P0 与足磷 P100 kg/ha" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>硒处理边界</span>
+            <input id="se-input" type="text" value="亚硒酸盐、硒酸盐与有机硒；对照组与加硒组" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>关键终点</span>
+            <input id="outcome-input" type="text" value="产量、生物量、P/Se 浓度、累积量、转运系数与交互作用" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>数据文件路径（可选）</span>
+            <input id="data-input" type="text" value="" placeholder="例如：.\trials.csv" autocomplete="off">
+          </label>
+          <div class="prompt-form-actions">
+            <button class="button button-primary" type="button" id="generate-prompt">重新生成</button>
+            <button class="button button-secondary" type="button" id="download-prompt">下载提示词</button>
+          </div>
+        </form>
+
+        <div class="prompt-output-wrap">
+          <div class="prompt-output-head">
+            <span>Codex prompt</span>
+            <button class="inline-copy" type="button" id="copy-prompt">复制全文</button>
+          </div>
+          <textarea id="prompt-output" readonly aria-label="生成的 Codex 提示词"></textarea>
+          <p class="prompt-note">生成结果只组织问题和方法，不预设磷硒“促进”或“拮抗”，也不虚构缺失数据。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="evidence-map">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> EVIDENCE MAP</p>
+          <h2>条件分层的证据地图</h2>
+        </div>
+        <p>检索已核验研究，观察同一问题如何随作物、硒形态和终点改变。</p>
+      </div>
+
+      <div class="evidence-toolbar">
+        <label class="search-field">
+          <span class="sr-only">搜索证据</span>
+          <input id="evidence-search" type="search" placeholder="搜索作物、机制、终点或作者">
+        </label>
+        <label class="compact-field">
+          <span>作物/类型</span>
+          <select id="crop-filter">
+            <option value="all">全部</option>
+            <option value="rice">水稻</option>
+            <option value="wheat">小麦</option>
+            <option value="maize">玉米</option>
+            <option value="chickpea">鹰嘴豆</option>
+            <option value="review">综述</option>
+          </select>
+        </label>
+        <label class="compact-field">
+          <span>终点</span>
+          <select id="endpoint-filter">
+            <option value="all">全部</option>
+            <option value="uptake">吸收与转运</option>
+            <option value="accumulation">浓度与累积</option>
+            <option value="germplasm">种质与稳定性</option>
+            <option value="method">方法规范</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="table-shell">
+        <table class="evidence-table">
+          <thead>
+            <tr>
+              <th>研究条件</th>
+              <th>可支持的判断</th>
+              <th>不能越过的边界</th>
+              <th>来源</th>
+            </tr>
+          </thead>
+          <tbody id="evidence-body"></tbody>
+        </table>
+      </div>
+      <p class="result-count" id="evidence-count" aria-live="polite"></p>
+
+      <div class="caution-strip">
+        <strong>结论纪律</strong>
+        <span>单研究证据 → 条件性证据 → 跨研究综合。硒浓度下降不等于硒累积量下降，相关关系也不自动等于因果机制。</span>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="metric-lab">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> METRIC LAB</p>
+          <h2>种质表现快速计算</h2>
+        </div>
+        <p>用低磷与足磷处理均值核对相对产量、响应性与养分效率，不自动给材料贴“高效”标签。</p>
+      </div>
+
+      <div class="metric-layout">
+        <form class="metric-form" id="metric-form">
+          <fieldset>
+            <legend>产量与磷吸收</legend>
+            <label class="field"><span>低磷产量 t/ha</span><input id="yield-low" type="number" min="0" step="0.01" placeholder="例如 4.20"></label>
+            <label class="field"><span>足磷产量 t/ha</span><input id="yield-high" type="number" min="0" step="0.01" placeholder="例如 6.10"></label>
+            <label class="field"><span>低磷吸收量 g/ha</span><input id="p-low" type="number" min="0" step="0.01" placeholder="例如 12000"></label>
+            <label class="field"><span>足磷吸收量 g/ha</span><input id="p-high" type="number" min="0" step="0.01" placeholder="例如 18000"></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>硒累积（可选）</legend>
+            <label class="field"><span>低磷 Se 累积量 mg/ha</span><input id="se-low" type="number" min="0" step="0.01" placeholder="可选"></label>
+            <label class="field"><span>足磷 Se 累积量 mg/ha</span><input id="se-high" type="number" min="0" step="0.01" placeholder="可选"></label>
+          </fieldset>
+
+          <div class="metric-actions">
+            <button class="button button-primary" type="submit">计算指标</button>
+            <button class="button button-secondary" type="button" id="reset-metrics">清空</button>
+          </div>
+          <p class="field-help" id="metric-error" role="alert"></p>
+        </form>
+
+        <div class="metric-results" aria-live="polite">
+          <div class="metric-result-head">
+            <span>当前数据读数</span>
+            <span id="metric-status">等待输入</span>
+          </div>
+          <div class="metric-readout">
+            <article>
+              <span>相对产量</span>
+              <strong id="relative-yield">—</strong>
+              <div class="meter"><i id="relative-yield-bar"></i></div>
+              <small>低磷产量 ÷ 足磷产量</small>
+            </article>
+            <article>
+              <span>施肥产量响应</span>
+              <strong id="yield-response">—</strong>
+              <div class="meter"><i id="yield-response-bar"></i></div>
+              <small>(足磷 − 低磷) ÷ 低磷</small>
+            </article>
+            <article>
+              <span>相对磷获取</span>
+              <strong id="p-ratio">—</strong>
+              <div class="meter"><i id="p-ratio-bar"></i></div>
+              <small>低磷吸收 ÷ 足磷吸收</small>
+            </article>
+            <article>
+              <span>相对硒累积</span>
+              <strong id="se-ratio">—</strong>
+              <div class="meter"><i id="se-ratio-bar"></i></div>
+              <small>低磷 Se 累积 ÷ 足磷 Se 累积</small>
+            </article>
+          </div>
+          <div class="metric-interpretation" id="metric-interpretation">
+            <strong>解释边界</strong>
+            <p>计算器只显示当前输入之间的关系。判断“高效种质”还必须结合重复、环境稳定性、产量水平与选择目标。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block" id="toolkit">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> EXECUTION KIT</p>
+          <h2>本地执行与研究准备</h2>
+        </div>
+        <p>模板可直接下载，命令可复制运行。当前基础脚本只依赖 Python 标准库。</p>
+      </div>
+
+      <div class="toolkit-grid">
+        <article class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-code">CSV</span>
+            <span>证据台账</span>
+          </div>
+          <h3>证据提取模板</h3>
+          <p>记录处理、单位、对照、效应方向、不确定度、交互检验与研究局限。</p>
+          <button class="button button-secondary" type="button" data-download-template="evidence">下载模板</button>
+        </article>
+        <article class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-code">CSV</span>
+            <span>种质试验</span>
+          </div>
+          <h3>长表数据模板</h3>
+          <p>每个环境 × 基因型 × 处理 × 重复一行，保留原始观测而不是先平均。</p>
+          <button class="button button-secondary" type="button" data-download-template="trial">下载模板</button>
+        </article>
+        <article class="tool-card">
+          <div class="tool-card-head">
+            <span class="tool-code">RIS</span>
+            <span>文献库</span>
+          </div>
+          <h3>Zotero 文献入口</h3>
+          <p>本地已保存 14 条核验文献，可复制路径后在 Zotero 中导入。</p>
+          <button class="button button-secondary" type="button" data-copy-value="C:\Users\116机房教师端\.codex\skills\p-se-crop-germplasm-review\assets\reference-library.ris">复制文件路径</button>
+        </article>
+      </div>
+
+      <div class="command-grid">
+        <article class="command-card">
+          <div class="command-head">
+            <span>检查证据台账</span>
+            <button class="inline-copy" type="button" data-copy-target="audit-command">复制</button>
+          </div>
+          <pre><code id="audit-command">$skill = Join-Path $env:USERPROFILE '.codex\skills\p-se-crop-germplasm-review'
+python -X utf8 (Join-Path $skill 'scripts\audit_evidence.py') '.\evidence.csv'</code></pre>
+        </article>
+        <article class="command-card">
+          <div class="command-head">
+            <span>汇总种质试验</span>
+            <button class="inline-copy" type="button" data-copy-target="summary-command">复制</button>
+          </div>
+          <pre><code id="summary-command">python -X utf8 (Join-Path $skill 'scripts\summarize_trials.py') `
+  '.\trials.csv' --low-label 'P0' --high-label 'P100' `
+  --output-dir '.\analysis'</code></pre>
+        </article>
+      </div>
+
+      <div class="checklist-card">
+        <div class="checklist-head">
+          <div>
+            <span class="eyebrow"><span></span> READINESS CHECK</span>
+            <h3>开始研究前的准备清单</h3>
+          </div>
+          <strong id="checklist-progress-label">0 / 6</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true"><i id="checklist-progress"></i></div>
+        <div class="checklist-items" id="checklist-items">
+          <label><input type="checkbox" data-check="scope"> 已明确作物、种质和目标推断层级</label>
+          <label><input type="checkbox" data-check="p"> 已记录磷形态、水平和单位</label>
+          <label><input type="checkbox" data-check="se"> 已记录硒形态、水平和施用方式</label>
+          <label><input type="checkbox" data-check="endpoint"> 已区分浓度、累积量、转运和产量终点</label>
+          <label><input type="checkbox" data-check="design"> 已核对重复、区组和环境结构</label>
+          <label><input type="checkbox" data-check="log"> 已保留数据库、检索式和执行日期</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell section-block mcp-section" id="mcp">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> MODEL CONTEXT PROTOCOL</p>
+          <h2>MCP：AI 与外部工具之间的标准接口</h2>
+        </div>
+        <p>MCP 负责“能连接什么”，skill 负责“应该怎样完成任务”。</p>
+      </div>
+
+      <div class="mcp-hero">
+        <div>
+          <span class="mcp-acronym">Model Context Protocol</span>
+          <p>
+            MCP 让 AI 应用通过统一协议调用外部服务器提供的工具与数据能力。
+            对 Codex 而言，MCP 可以把文献库、代码仓库、浏览器或数据库接入研究过程。
+          </p>
+        </div>
+        <div class="connector-diagram" aria-label="Skill、MCP 与数据工具的关系">
+          <div class="connector-node">
+            <small>方法</small>
+            <strong>Skill</strong>
+            <span>如何研究</span>
+          </div>
+          <div class="connector-line" aria-hidden="true"><i></i></div>
+          <div class="connector-node connector-node-primary">
+            <small>接口</small>
+            <strong>MCP</strong>
+            <span>怎样连接</span>
+          </div>
+          <div class="connector-line" aria-hidden="true"><i></i></div>
+          <div class="connector-node">
+            <small>能力</small>
+            <strong>Tools</strong>
+            <span>数据与行动</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr><th>维度</th><th>Skill</th><th>MCP</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>核心作用</td><td>规定研究方法、证据标准和输出形态</td><td>标准化工具、资源与服务器的连接</td></tr>
+            <tr><td>主要内容</td><td>提示词、流程、脚本、模板、参考资料</td><td>工具接口、资源接口、请求与响应</td></tr>
+            <tr><td>磷硒研究示例</td><td>按 P 水平、Se 形态与终点做证据分层</td><td>连接 Zotero、数据库或代码仓库</td></tr>
+            <tr><td>是否必需</td><td>本项目的核心工作流</td><td>不是当前 skill 的启动前提</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mcp-notes">
+        <article>
+          <span>01</span>
+          <h3>提高连接效率</h3>
+          <p>同一外部系统可按 MCP 标准接入不同 AI 客户端，减少反复开发专用接口。</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>不保证答案正确</h3>
+          <p>MCP 解决数据通路，不证明数据质量、研究设计或结论方向。</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>最小权限原则</h3>
+          <p>优先只读接入；删除、提交、发送等写操作必须逐次确认。</p>
+        </article>
+      </div>
+
+      <div class="official-links">
+        <span>官方资料</span>
+        <a href="https://developers.openai.com/plugins/build/app-quickstart.md" target="_blank" rel="noreferrer">MCP server 快速入门</a>
+        <a href="https://developers.openai.com/cookbook/examples/partners/mcp_powered_voice_agents/mcp_powered_agents_cookbook" target="_blank" rel="noreferrer">OpenAI MCP 示例</a>
+        <a href="https://developers.openai.com/zh-Hans/blog/skyscanner-codex-jetbrains-mcp" target="_blank" rel="noreferrer">Codex + IDE MCP 案例</a>
+      </div>
+    </section>
+
+    <section class="section-shell section-bottom" id="references">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span></span> VERIFIED REFERENCES</p>
+          <h2>核心核验文献</h2>
+        </div>
+        <p>完整文献库保存在本地 skill 的 RIS 文件中；以下链接用于快速核查。</p>
+      </div>
+      <div class="reference-grid">
+        <a href="https://doi.org/10.3389/fpls.2020.586421" target="_blank" rel="noreferrer">
+          <span>综述 · 2020</span>
+          <strong>硒生物强化与植物元素互作</strong>
+          <small>Zhou et al. · Front Plant Sci</small>
+        </a>
+        <a href="https://doi.org/10.1111/nph.12596" target="_blank" rel="noreferrer">
+          <span>机制 · 2014</span>
+          <strong>OsPT2 介导水稻亚硒酸盐吸收</strong>
+          <small>Zhang et al. · New Phytologist</small>
+        </a>
+        <a href="https://doi.org/10.1186/s12870-023-04227-6" target="_blank" rel="noreferrer">
+          <span>小麦 · 2023</span>
+          <strong>磷水平与三种硒形态的 uptake 与转运</strong>
+          <small>Hu et al. · BMC Plant Biology</small>
+        </a>
+        <a href="https://doi.org/10.11869/j.issn.1000-8551.2023.02.0379" target="_blank" rel="noreferrer">
+          <span>小麦 · 2023</span>
+          <strong>磷硒配施、硒吸收与土壤硒形态</strong>
+          <small>胡彩霞等 · 核农学报</small>
+        </a>
+        <a href="https://doi.org/10.1017/S1479262124000236" target="_blank" rel="noreferrer">
+          <span>种质 · 2024</span>
+          <strong>鹰嘴豆低磷与高磷种质评价</strong>
+          <small>Kumar et al. · Plant Genetic Resources</small>
+        </a>
+        <a href="https://doi.org/10.1136/bmj.n71" target="_blank" rel="noreferrer">
+          <span>方法 · 2021</span>
+          <strong>PRISMA 2020 系统综述报告规范</strong>
+          <small>Page et al. · BMJ</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <div>
+      <span class="brand-mark small" aria-hidden="true"><span>P</span><span>Se</span></span>
+      <p>磷硒互作研究中枢 · 本地离线可用</p>
+    </div>
+    <p>所有研究结论以原始文献、原始数据和明确统计结果为边界。</p>
+    <span id="footer-year"></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-note">网页的提示词生成、筛选与计算功能需要启用 JavaScript；正文内容仍可直接阅读。</div>
+  </noscript>
+
+  <script>
+const root = document.documentElement;
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+const workflowData = [
+  {
+    kicker: "阶段 01 · 先定义，再检索",
+    title: "建立磷硒问题矩阵",
+    description:
+      "把研究拆成作物与种质、环境与土壤、磷处理、硒处理、对照、测定终点和推断层级。边界先确定，后续检索和结论才不会被不同剂量、硒形态或组织口径混在一起。",
+    deliverables: ["研究对象与基因型范围", "P × Se 处理矩阵", "主要与次要终点", "预期推断层级"],
+    guardrail:
+      "不能只写“低磷/高磷”或“施硒/不施硒”。实际剂量、形态、单位、施用方式和对照结构必须可追溯。"
+  },
+  {
+    kicker: "阶段 02 · 把检索变成证据链",
+    title: "检索、留痕与去重",
+    description:
+      "组合 Web of Science、Scopus、PubMed、CAB Abstracts、AGRIS 与中文数据库。每一条检索式、执行日期、字段范围、语种和导出文件都进入检索日志。",
+    deliverables: ["完整检索式", "数据库与日期", "原始导出文件", "去重前后计数"],
+    guardrail:
+      "不要只保留主题词或搜索结果页。数据库不同会改变召回范围，检索过程必须可以重新执行。"
+  },
+  {
+    kicker: "阶段 03 · 判断不是排序",
+    title: "标题摘要与全文双阶段筛选",
+    description:
+      "两位评价者依据同一纳排标准独立判断，记录 Include、Exclude、Maybe 和互斥排除理由。AI 可以排序，但最终纳排必须由研究者确认。",
+    deliverables: ["纳排标准", "双人筛选记录", "分歧裁决", "排除理由计数"],
+    guardrail:
+      "不能因为标题或摘要出现“磷硒”“协同”就直接纳入。还要核对是否有可提取的 P × Se 处理与定量终点。"
+  },
+  {
+    kicker: "阶段 04 · 从一句话到一条证据",
+    title: "提取设计、终点与不确定度",
+    description:
+      "对每个处理臂提取均值、SD/SE、样本量、单位、对照和统计模型。把浓度、吸收量、累积量、转运系数和产量分开记录。",
+    deliverables: ["研究层级 ID", "处理臂与对照", "效应方向与幅度", "研究局限"],
+    guardrail:
+      "不能只抄作者结论。没有重复或不确定度时不能补造显著性；图中数值数字化也必须记录提取人和复核人。"
+  },
+  {
+    kicker: "阶段 05 · 找出不可比的根源",
+    title: "评价偏倚与可比性",
+    description:
+      "检查伪重复、处理混杂、无对照、单剂量、土壤背景缺失、检测限和硒形态鉴定。对营养液、温室、根箱和田间研究分别评价。",
+    deliverables: ["设计偏倚检查", "测量与报告偏倚", "外推限制", "可合并性判断"],
+    guardrail:
+      "同一缩写 PUE 可能代表不同公式。同名指标若分母、系统尺度或单位不同，不能直接合并。"
+  },
+  {
+    kicker: "阶段 06 · 先分层，再做模型",
+    title: "描述统计与推断分析",
+    description:
+      "先按硒形态、磷水平、作物、组织和终点分层。种质数据再匹配区组、裂区、多环境或重复测量结构，选择描述统计、混合模型或 GGE。",
+    deliverables: ["条件分层证据表", "指标公式与单位", "模型假设检查", "敏感性分析"],
+    guardrail:
+      "只有单位和设计可比时才使用效应量模型。GGE 只用于多环境矩阵，不能代替低/高养分处理的直接比较。"
+  },
+  {
+    kicker: "阶段 07 · 让结论与证据同宽",
+    title: "形成条件性结论",
+    description:
+      "按可直接支持、条件性支持、机制支持但效应不明、尚不能判断四级输出。明确写出作物、土壤、P/Se 条件、组织和外推限制。",
+    deliverables: ["研究进展综合", "研究缺口", "可检验假设", "下一步试验建议"],
+    guardrail:
+      "不能把单篇研究写成普遍规律，也不能把“硒浓度高”直接等同于“硒累积量高”或“生物强化安全有效”。"
+  }
+];
+
+const evidenceData = [
+  {
+    crop: "review",
+    endpoints: ["uptake", "accumulation", "method"],
+    label: "元素互作综述",
+    context: "综述 · 植物硒吸收与元素互作",
+    finding: "磷可同时影响土壤硒有效性与植物吸收；现有文献对方向并不一致。",
+    boundary: "不能据此断言磷硒总是拮抗或促进。",
+    source: "Zhou et al. 2020",
+    url: "https://doi.org/10.3389/fpls.2020.586421"
+  },
+  {
+    crop: "rice",
+    endpoints: ["accumulation"],
+    label: "水稻剂量响应",
+    context: "溶液培养 × 土壤培养 · 多 Se/P 水平",
+    finding: "适量硒促进水稻生长，过量可造成伤害；磷满足植物需要后可促进地上部硒累积。",
+    boundary: "特定剂量关系不能外推到所有土壤、硒形态或基因型。",
+    source: "Liu et al. 2004",
+    url: "https://doi.org/10.1023/B:EGAH.0000039597.75201.57"
+  },
+  {
+    crop: "rice",
+    endpoints: ["uptake"],
+    label: "OsPT2 转运证据",
+    context: "水稻遗传与功能验证 · 缺磷/过表达/敲低",
+    finding: "OsPT2 参与亚硒酸盐主动吸收，缺磷诱导该转运蛋白。",
+    boundary: "主要针对水稻亚硒酸盐，不能直接外推到硒酸盐或田间籽粒硒。",
+    source: "Zhang et al. 2014",
+    url: "https://doi.org/10.1111/nph.12596"
+  },
+  {
+    crop: "review",
+    endpoints: ["uptake"],
+    label: "OsPT8 异源表达",
+    context: "转基因烟草 · 水稻 OsPT8 过表达",
+    finding: "OsPT8 过表达可提高烟草磷和硒含量，支持磷转运系统的条件性参与。",
+    boundary: "烟草结果不等于水稻田间表现，也不代表所有 PHT 家族成员同向作用。",
+    source: "Song et al. 2017",
+    url: "https://doi.org/10.1016/j.envexpbot.2017.02.011"
+  },
+  {
+    crop: "wheat",
+    endpoints: ["uptake", "accumulation"],
+    label: "硒形态决定磷效应",
+    context: "冬小麦 · 多磷水平 × 三种硒形态",
+    finding: "亚硒酸盐处理下增磷降低根和地上部硒浓度与累积量，同时改变亚细胞分布与形态。",
+    boundary: "不能把该结果直接写成所有硒形态、组织和总吸收均下降。",
+    source: "Hu et al. 2023",
+    url: "https://doi.org/10.1186/s12870-023-04227-6"
+  },
+  {
+    crop: "wheat",
+    endpoints: ["accumulation", "uptake"],
+    label: "浓度、累积量与转运分离",
+    context: "冬小麦根箱 · 多磷水平 × 施硒",
+    finding: "增磷降低地上部硒浓度和迁移系数，但施硒条件下高磷可增加地上部硒累积量。",
+    boundary: "不能只选浓度下降或累积量增加一项，必须同时交代生物量与单位。",
+    source: "胡彩霞等 2023",
+    url: "https://doi.org/10.11869/j.issn.1000-8551.2023.02.0379"
+  },
+  {
+    crop: "chickpea",
+    endpoints: ["germplasm"],
+    label: "鹰嘴豆参考集",
+    context: "288 份材料 · 两年低磷/高磷田间评价",
+    finding: "可在低磷与高磷对照下结合产量、产量构成与磷利用效率识别候选材料。",
+    boundary: "材料与阈值不能直接作为其他作物或地区的通用标准。",
+    source: "Kumar et al. 2024",
+    url: "https://doi.org/10.1017/S1479262124000236"
+  },
+  {
+    crop: "maize",
+    endpoints: ["germplasm"],
+    label: "玉米多环境磷效率",
+    context: "398 份材料 · 3 环境 × 2 磷处理 · 13 性状",
+    finding: "磷吸收与分配等性状存在明显环境依赖，磷效率需要多环境评价。",
+    boundary: "单地点单年表型不能代表广泛适应性，关联位点也不自动等于因果基因。",
+    source: "Roller & Würschum 2025",
+    url: "https://doi.org/10.1093/jxb/erae431"
+  },
+  {
+    crop: "review",
+    endpoints: ["method"],
+    label: "GGE 多环境方法",
+    context: "统计方法 · 多环境品种评价",
+    finding: "GGE 可用于平均表现、稳定性与生态区分，但依赖合理的多环境设计和数据矩阵。",
+    boundary: "一季一地的数据不能画成多环境稳定性，双标图靠近也不代表因果相似。",
+    source: "Yan et al. 2000",
+    url: "https://doi.org/10.2135/cropsci2000.403597x"
+  },
+  {
+    crop: "review",
+    endpoints: ["method"],
+    label: "PRISMA 报告规范",
+    context: "系统综述报告 · 检索、筛选、综合",
+    finding: "应透明报告检索、筛选、偏倚评价、综合方法和证据确定性。",
+    boundary: "遵循 PRISMA 不自动保证检索无偏或原始研究质量高。",
+    source: "Page et al. 2021",
+    url: "https://doi.org/10.1136/bmj.n71"
+  }
+];
+
+const evidenceTemplates = {
+  evidence:
+    "record_id,citation_key,title,first_author,year,doi,url,language,source_type,study_design,crop_species,genotype,country,environment,soil_texture,soil_ph,available_p,se_form,p_levels,p_unit,se_levels,se_unit,duration,replicates,comparison,outcome_domain,outcome_metric,effect_direction,effect_size,uncertainty,interaction_tested,key_finding,evidence_limit,citation,notes\n",
+  trial:
+    "environment,site,year,design,block,plot_id,genotype,treatment,p_rate_kg_ha,se_rate_g_ha,se_form,replicate,yield_t_ha,biomass_t_ha,p_concentration_mg_kg,se_concentration_ug_kg,notes\n"
+};
+
+const state = {
+  workflowStep: 0,
+  toastTimer: null
+};
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  try {
+    localStorage.setItem("pse-theme", theme);
+  } catch {
+    // The site still works when storage is blocked.
+  }
+  const toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.setAttribute(
+      "aria-label",
+      theme === "dark" ? "切换到浅色主题" : "切换到深色主题"
+    );
+  }
+}
+
+function initTheme() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem("pse-theme");
+  } catch {
+    saved = null;
+  }
+  const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+  setTheme(saved || preferred);
+
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+  });
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  if (!toast) return;
+  window.clearTimeout(state.toastTimer);
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  state.toastTimer = window.setTimeout(() => {
+    toast.classList.remove("is-visible");
+  }, 2200);
+}
+
+async function copyText(text) {
+  if (!text) return false;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const copied = document.execCommand("copy");
+    area.remove();
+    return copied;
+  }
+}
+
+function initCopyButtons() {
+  document.addEventListener("click", async (event) => {
+    const targetButton = event.target.closest("[data-copy-target]");
+    const valueButton = event.target.closest("[data-copy-value]");
+    if (!targetButton && !valueButton) return;
+
+    let value = "";
+    if (targetButton) {
+      const target = document.getElementById(targetButton.dataset.copyTarget);
+      value = target && "value" in target ? target.value : target?.textContent || "";
+    } else {
+      value = valueButton.dataset.copyValue || "";
+    }
+
+    const copied = await copyText(value.trim());
+    showToast(copied ? "已复制到剪贴板" : "复制失败，请手动选择文本");
+  });
+}
+
+function initNavigation() {
+  const menuButton = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("site-nav");
+  const navLinks = [...nav.querySelectorAll("a")];
+
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("is-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+    });
+  });
+
+  const sections = [...document.querySelectorAll("main section[id]")];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      navLinks.forEach((link) => {
+        link.classList.toggle(
+          "is-active",
+          link.getAttribute("href") === `#${visible.target.id}`
+        );
+      });
+    },
+    { rootMargin: "-28% 0px -60% 0px", threshold: [0, 0.2, 0.5] }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+function renderWorkflowStep(index) {
+  const step = workflowData[index];
+  if (!step) return;
+  state.workflowStep = index;
+  document.getElementById("step-kicker").textContent = step.kicker;
+  document.getElementById("step-title").textContent = step.title;
+  document.getElementById("step-description").textContent = step.description;
+  const list = document.getElementById("step-deliverables");
+  list.innerHTML = "";
+  step.deliverables.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  });
+  document.getElementById("step-guardrail").textContent = step.guardrail;
+
+  document.querySelectorAll(".workflow-step").forEach((button) => {
+    const active = Number(button.dataset.step) === index;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+}
+
+function initWorkflow() {
+  document.querySelectorAll(".workflow-step").forEach((button) => {
+    button.addEventListener("click", () => {
+      renderWorkflowStep(Number(button.dataset.step));
+    });
+  });
+  renderWorkflowStep(0);
+
+  document.getElementById("use-step-prompt").addEventListener("click", () => {
+    const taskSelect = document.getElementById("task-type");
+    taskSelect.value =
+      state.workflowStep === 5 ? "germplasm" : "review";
+    generatePrompt();
+    document.getElementById("prompt-lab").scrollIntoView({
+      behavior: motionQuery.matches ? "auto" : "smooth",
+      block: "start"
+    });
+    showToast(`已载入“${workflowData[state.workflowStep].title}”方向`);
+  });
+}
+
+function generatePrompt() {
+  const task = document.getElementById("task-type").value;
+  const crop = document.getElementById("crop-input").value.trim() || "待补充作物或种质";
+  const pCondition = document.getElementById("p-input").value.trim() || "待补充磷处理";
+  const seCondition = document.getElementById("se-input").value.trim() || "待补充硒处理";
+  const outcomes = document.getElementById("outcome-input").value.trim() || "待补充关键终点";
+  const dataPath = document.getElementById("data-input").value.trim();
+
+  const taskInstructions = {
+    review: [
+      "先建立研究问题矩阵和证据提取口径，再综合已有研究。",
+      "按作物、环境、磷水平、硒形态、组织和测定终点分层。",
+      "区分单研究证据、跨研究综合判断和尚不能判断的问题。",
+      "识别研究缺口，并提出可由新试验检验的假设。"
+    ],
+    search: [
+      "写出中英文检索式、数据库、字段范围、语种、年份与执行日期。",
+      "说明标题摘要和全文两阶段纳排标准及互斥排除理由。",
+      "提供 PRISMA 计数结构，并标出需要人工裁决的记录。",
+      "不要用搜索结果页替代原始文献和可追溯导出文件。"
+    ],
+    germplasm: [
+      "先检查数据结构、处理标签、重复、区组、环境和单位。",
+      "分别计算低养分表现、施肥响应性、养分获取效率、利用效率与跨环境稳定性。",
+      "没有基因型×处理或环境重复时，只给描述统计，不生成显著性、遗传力或稳定性结论。",
+      "按育种目标分别推荐材料，不用单一未经验证的排名替代。"
+    ],
+    design: [
+      "给出 P、Se、基因型与环境的因子结构、随机化和重复方案。",
+      "说明土壤背景、施用量、施用方式、取样组织和时间点。",
+      "预先定义浓度、累积量、转运系数、产量和交互作用的统计模型。",
+      "列出处理混杂、伪重复和检测限等风险及控制措施。"
+    ]
+  };
+
+  const lines = [
+    "$p-se-crop-germplasm-review",
+    "",
+    `研究任务：${taskInstructions[task][0]}`,
+    `作物与种质：${crop}`,
+    `磷处理边界：${pCondition}`,
+    `硒处理边界：${seCondition}`,
+    `关键终点：${outcomes}`,
+    dataPath ? `数据文件：${dataPath}` : "",
+    "",
+    "执行要求：",
+    ...taskInstructions[task].map((item, index) => `${index + 1}. ${item}`),
+    "",
+    "证据纪律：",
+    "1. 不补造文献、作者、DOI、统计量或缺失数据。",
+    "2. 不预设磷硒“促进”或“拮抗”，按条件分层判断。",
+    "3. 区分浓度、累积量、吸收量、转运系数、产量与稳定性。",
+    "4. 每个结论标明证据边界、不确定度及尚不能判断的内容。",
+    "",
+    "输出格式：",
+    "1. 研究范围与操作性定义",
+    "2. 工作步骤与所需材料",
+    "3. 可复现的检索或分析方案",
+    "4. 结构化证据/结果表",
+    "5. 审慎结论、研究缺口与下一步验证"
+  ].filter(Boolean);
+
+  document.getElementById("prompt-output").value = lines.join("\n");
+}
+
+function downloadText(filename, content, type = "text/plain;charset=utf-8") {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function initPromptLab() {
+  const form = document.getElementById("prompt-form");
+  form.addEventListener("input", generatePrompt);
+  form.addEventListener("change", generatePrompt);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  document.getElementById("generate-prompt").addEventListener("click", () => {
+    generatePrompt();
+    showToast("提示词已按当前研究边界更新");
+  });
+  document.getElementById("copy-prompt").addEventListener("click", async () => {
+    const copied = await copyText(document.getElementById("prompt-output").value);
+    showToast(copied ? "提示词已复制" : "复制失败，请手动选择文本");
+  });
+  document.getElementById("download-prompt").addEventListener("click", () => {
+    downloadText("p-se-codex-prompt.txt", document.getElementById("prompt-output").value);
+    showToast("提示词已下载");
+  });
+  generatePrompt();
+}
+
+function renderEvidence() {
+  const query = document.getElementById("evidence-search").value.trim().toLowerCase();
+  const crop = document.getElementById("crop-filter").value;
+  const endpoint = document.getElementById("endpoint-filter").value;
+  const body = document.getElementById("evidence-body");
+  const filtered = evidenceData.filter((item) => {
+    const searchable = [
+      item.label,
+      item.context,
+      item.finding,
+      item.boundary,
+      item.source
+    ]
+      .join(" ")
+      .toLowerCase();
+    const queryMatch = !query || searchable.includes(query);
+    const cropMatch = crop === "all" || item.crop === crop;
+    const endpointMatch =
+      endpoint === "all" || item.endpoints.includes(endpoint);
+    return queryMatch && cropMatch && endpointMatch;
+  });
+
+  body.innerHTML = "";
+  if (!filtered.length) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 4;
+    cell.textContent = "当前筛选条件下没有匹配记录。";
+    row.appendChild(cell);
+    body.appendChild(row);
+  } else {
+    filtered.forEach((item) => {
+      const row = document.createElement("tr");
+      const cellOne = document.createElement("td");
+      const label = document.createElement("span");
+      label.className = "study-label";
+      label.textContent = item.label;
+      const context = document.createElement("span");
+      context.className = "study-context";
+      context.textContent = item.context;
+      cellOne.append(label, context);
+
+      const cellTwo = document.createElement("td");
+      cellTwo.textContent = item.finding;
+
+      const cellThree = document.createElement("td");
+      cellThree.textContent = item.boundary;
+
+      const cellFour = document.createElement("td");
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.target = "_blank";
+      link.rel = "noreferrer";
+      link.textContent = item.source;
+      cellFour.appendChild(link);
+
+      row.append(cellOne, cellTwo, cellThree, cellFour);
+      body.appendChild(row);
+    });
+  }
+
+  document.getElementById(
+    "evidence-count"
+  ).textContent = `显示 ${filtered.length} / ${evidenceData.length} 条条件化证据`;
+}
+
+function initEvidence() {
+  ["evidence-search", "crop-filter", "endpoint-filter"].forEach((id) => {
+    document.getElementById(id).addEventListener("input", renderEvidence);
+    document.getElementById(id).addEventListener("change", renderEvidence);
+  });
+  renderEvidence();
+}
+
+function setMeter(id, ratio) {
+  const bar = document.getElementById(id);
+  if (!bar) return;
+  bar.style.width = `${Math.max(0, Math.min(100, ratio))}%`;
+}
+
+function parseNonnegative(id) {
+  const field = document.getElementById(id);
+  if (!field.value.trim()) return null;
+  const value = Number(field.value);
+  return Number.isFinite(value) && value >= 0 ? value : NaN;
+}
+
+function calculateMetrics(event) {
+  event.preventDefault();
+  const values = {
+    yLow: parseNonnegative("yield-low"),
+    yHigh: parseNonnegative("yield-high"),
+    pLow: parseNonnegative("p-low"),
+    pHigh: parseNonnegative("p-high"),
+    seLow: parseNonnegative("se-low"),
+    seHigh: parseNonnegative("se-high")
+  };
+  const error = document.getElementById("metric-error");
+  error.textContent = "";
+
+  if (Object.values(values).some((value) => Number.isNaN(value))) {
+    error.textContent = "请输入非负数值，或在可选字段中留空。";
+    return;
+  }
+  if (values.yLow === null || values.yHigh === null || values.yHigh === 0) {
+    error.textContent = "相对产量需要低磷与足磷产量，且足磷产量必须大于 0。";
+    return;
+  }
+
+  const relativeYield = values.yLow / values.yHigh;
+  const response = (values.yHigh - values.yLow) / values.yLow;
+  const relativeYieldEl = document.getElementById("relative-yield");
+  const responseEl = document.getElementById("yield-response");
+  relativeYieldEl.textContent = `${(relativeYield * 100).toFixed(1)}%`;
+  responseEl.textContent =
+    values.yLow === 0 ? "不可计算" : `${(response * 100).toFixed(1)}%`;
+  setMeter("relative-yield-bar", relativeYield * 100);
+  setMeter(
+    "yield-response-bar",
+    values.yLow === 0 ? 0 : Math.max(response * 100, 0)
+  );
+
+  const pEl = document.getElementById("p-ratio");
+  if (values.pLow !== null && values.pHigh !== null && values.pHigh > 0) {
+    const pRatio = values.pLow / values.pHigh;
+    pEl.textContent = `${(pRatio * 100).toFixed(1)}%`;
+    setMeter("p-ratio-bar", pRatio * 100);
+  } else {
+    pEl.textContent = "需要成对数据";
+    setMeter("p-ratio-bar", 0);
+  }
+
+  const seEl = document.getElementById("se-ratio");
+  if (values.seLow !== null && values.seHigh !== null && values.seHigh > 0) {
+    const seRatio = values.seLow / values.seHigh;
+    seEl.textContent = `${(seRatio * 100).toFixed(1)}%`;
+    setMeter("se-ratio-bar", seRatio * 100);
+  } else {
+    seEl.textContent = "可选/缺失";
+    setMeter("se-ratio-bar", 0);
+  }
+
+  const direction =
+    relativeYield > 1
+      ? "低磷产量高于足磷产量，应检查输入、试验异常或高磷抑制等可能性。"
+      : `低磷产量为足磷的 ${(relativeYield * 100).toFixed(
+          1
+        )}%，增磷产量响应为 ${
+          values.yLow === 0 ? "不可计算" : `${(response * 100).toFixed(1)}%`
+        }。`;
+  document.getElementById("metric-interpretation").innerHTML = `
+    <strong>当前读数</strong>
+    <p>${direction} 该读数只描述当前输入；高效种质还需结合重复、环境稳定性、产量水平与选择目标。</p>
+  `;
+  document.getElementById("metric-status").textContent = "已计算";
+}
+
+function initMetrics() {
+  document.getElementById("metric-form").addEventListener("submit", calculateMetrics);
+  document.getElementById("reset-metrics").addEventListener("click", () => {
+    document.getElementById("metric-form").reset();
+    ["relative-yield", "yield-response", "p-ratio", "se-ratio"].forEach(
+      (id) => {
+        document.getElementById(id).textContent = "—";
+      }
+    );
+    ["relative-yield-bar", "yield-response-bar", "p-ratio-bar", "se-ratio-bar"].forEach(
+      (id) => setMeter(id, 0)
+    );
+    document.getElementById("metric-status").textContent = "等待输入";
+    document.getElementById("metric-error").textContent = "";
+    document.getElementById("metric-interpretation").innerHTML = `
+      <strong>解释边界</strong>
+      <p>计算器只显示当前输入之间的关系。判断“高效种质”还必须结合重复、环境稳定性、产量水平与选择目标。</p>
+    `;
+  });
+}
+
+function initDownloads() {
+  document.querySelectorAll("[data-download-template]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const type = button.dataset.downloadTemplate;
+      const filename =
+        type === "evidence"
+          ? "evidence-ledger-template.csv"
+          : "trial-data-template.csv";
+      downloadText(filename, evidenceTemplates[type], "text/csv;charset=utf-8");
+      showToast(`${filename} 已下载`);
+    });
+  });
+}
+
+function initChecklist() {
+  const checkboxes = [
+    ...document.querySelectorAll("#checklist-items input[type='checkbox']")
+  ];
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem("pse-checklist") || "{}");
+  } catch {
+    saved = {};
+  }
+
+  checkboxes.forEach((box) => {
+    box.checked = Boolean(saved[box.dataset.check]);
+    box.addEventListener("change", update);
+  });
+
+  function update() {
+    const completed = checkboxes.filter((box) => box.checked).length;
+    document.getElementById(
+      "checklist-progress-label"
+    ).textContent = `${completed} / ${checkboxes.length}`;
+    document.getElementById(
+      "checklist-progress"
+    ).style.width = `${(completed / checkboxes.length) * 100}%`;
+    const payload = {};
+    checkboxes.forEach((box) => {
+      payload[box.dataset.check] = box.checked;
+    });
+    try {
+      localStorage.setItem("pse-checklist", JSON.stringify(payload));
+    } catch {
+      // Checklist still works for the current session.
+    }
+  }
+  update();
+}
+
+function initFooter() {
+  document.getElementById("footer-year").textContent =
+    String(new Date().getFullYear());
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initTheme();
+  initCopyButtons();
+  initNavigation();
+  initWorkflow();
+  initPromptLab();
+  initEvidence();
+  initMetrics();
+  initDownloads();
+  initChecklist();
+  initFooter();
+});
+
+  </script>
+</body>
+</html>
